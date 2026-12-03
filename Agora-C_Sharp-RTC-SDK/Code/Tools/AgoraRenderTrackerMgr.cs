@@ -167,11 +167,13 @@ namespace Agora.Rtm
             if (currentTimestampMs - _lastTrackTimestampMs >= TRACK_INTERVAL_MS)
             {
                 _lastTrackTimestampMs = currentTimestampMs;
-                var textureManagers = GameObject.FindObjectsOfType<TextureManager>();
+                var textureManagers = TextureManager.Instances;
 
                 foreach (var tm in textureManagers)
                 {
-                    if (tm.renderTrackClock == null || tm.renderTrackClock.Average == 0)
+                    if (tm == null || !tm.gameObject.activeInHierarchy ||
+                        (tm.hideFlags & HideFlags.DontSave) != 0 ||
+                        tm.renderTrackClock == null || tm.renderTrackClock.Average == 0)
                         continue;
 
                     //ChannelId == "" mean local video view
