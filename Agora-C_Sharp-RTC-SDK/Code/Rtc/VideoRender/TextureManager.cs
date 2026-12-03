@@ -1,6 +1,7 @@
 ﻿#define USE_UNSAFE_CODE
 #if UNITY_EDITOR_WIN || UNITY_EDITOR_OSX || UNITY_STANDALONE_WIN || UNITY_STANDALONE_OSX || UNITY_IOS || UNITY_ANDROID || UNITY_VISIONOS
 using System;
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
 
 #if USE_UNSAFE_CODE && UNITY_2018_1_OR_NEWER
@@ -14,6 +15,9 @@ namespace Agora.Rtc
 {
     public class TextureManager : MonoBehaviour
     {
+        // Instances are registered on Unity's main thread for render telemetry.
+        internal static readonly HashSet<TextureManager> Instances = new HashSet<TextureManager>();
+
         // texture identity
         protected int _videoPixelWidth = 2;
         protected int _videoPixelHeight = 2;
@@ -122,6 +126,7 @@ namespace Agora.Rtc
             InitTexture();
             InitIrisVideoFrame();
              _renderTrackClock = new RenderTrackClock(60);
+            Instances.Add(this);
         }
 
         protected virtual void Update()
@@ -132,6 +137,7 @@ namespace Agora.Rtc
 
         protected virtual void OnDestroy()
         {
+            Instances.Remove(this);
             AgoraLog.Log(string.Format("VideoSurface channel: ${0}, user:{1} destroy", _channelId, _uid));
 
             if (_videoStreamManager != null)
