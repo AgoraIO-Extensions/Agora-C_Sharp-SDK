@@ -4,7 +4,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Agora.Rtc;
-using LitJson;
+using Agora.Rtc.LitJson;
 
 class Program
 {

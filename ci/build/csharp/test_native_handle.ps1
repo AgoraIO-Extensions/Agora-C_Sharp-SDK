@@ -18,7 +18,7 @@ try {
           'CreateIrisEventHandler', 'DestroyIrisEventHandler') | Set-Content $exports -Encoding ascii
         & cmd /d /c "call `"$developerCommand`" -no_logo -arch=$arch -host_arch=x64 && cl /nologo /LD /utf-8 `"$source`" /Fo`"$output\shim.obj`" /link /OUT:`"$shim`" /IMPLIB:`"$output\shim.lib`" /DEF:`"$exports`""
         if ($LASTEXITCODE -ne 0) { throw "Native transport compilation failed: $arch" }
-        dotnet publish Agora-C_Sharp_RTC-SDK_UT/managed/managed.csproj -c Release -r "win-$arch" --self-contained true -o $output
+        dotnet publish Agora-C_Sharp_RTC-SDK_UT/managed/managed.csproj -c Release -p:StandaloneCSharp=true -r "win-$arch" --self-contained true -o $output
         if ($LASTEXITCODE -ne 0) { throw "Native handle test publish failed: $arch" }
         $env:AGORA_TEST_SHIM_PATH = $shim
         $env:AGORA_TEST_POINTER_SIZE = if ($arch -eq 'x86') { '4' } else { '8' }
