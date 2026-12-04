@@ -102,6 +102,7 @@ class Program
         apiField.FieldType.GetMethod("AllocResult", fields).Invoke(api, null);
         apiField.SetValue(impl, api);
         CheckNativeHandles(impl, shim);
+        PointerMarshallingChecks.Run(impl, shim);
         var sources = impl.GetLoopbackRecordingSources(new LoopbackRecordingSourceOptions());
         Check(sources.Length == 1 && sources[0].appName == "中文播放器" && sources[0].windowTitle == "测试", "native UTF-8 loopback source result");
         Check(sources[0].processCount == 2 && sources[0].processIds[1] == uint.MaxValue, "native unsigned process IDs");

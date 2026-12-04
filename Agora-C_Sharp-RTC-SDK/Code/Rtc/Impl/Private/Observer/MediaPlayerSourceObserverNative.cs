@@ -86,7 +86,7 @@ namespace Agora.Rtc
                     case AgoraApiType.IMEDIAPLAYERSOURCEOBSERVER_ONMETADATA_469a01b:
                         {
                             var byteLength = (int)AgoraJson.GetData<int>(jsonData, "length");
-                            var bufferPtr = (IntPtr)(UInt64)AgoraJson.GetData<UInt64>(jsonData, "data");
+                            var bufferPtr = AgoraUtil.UInt64ToIntPtr((UInt64)AgoraJson.GetData<UInt64>(jsonData, "data"));
                             var byteData = new byte[byteLength];
                             if (byteLength != 0)
                             {

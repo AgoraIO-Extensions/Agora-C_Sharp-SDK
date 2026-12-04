@@ -61,7 +61,7 @@ namespace Agora.Rtc
                 {
                     case AgoraApiType.IMEDIAPLAYERCUSTOMDATAPROVIDER_ONREADDATA_6e75338:
                         {
-                            IntPtr buffer0 = (IntPtr)(UInt64)AgoraJson.GetData<UInt64>(jsonData, "buffer");
+                            IntPtr buffer0 = AgoraUtil.UInt64ToIntPtr((UInt64)AgoraJson.GetData<UInt64>(jsonData, "buffer"));
                             int bufferSize = (int)AgoraJson.GetData<int>(jsonData, "bufferSize");
                             int result = customDataProvider.OnReadData(buffer0, bufferSize);
 

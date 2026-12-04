@@ -1524,7 +1524,7 @@ namespace Agora.Rtm.LitJson
 
             importer = delegate (object input)
             {
-                IntPtr ret = (IntPtr)(uint)(input);
+                IntPtr ret = AgoraUtil.UInt64ToIntPtr((uint)input);
                 return ret;
             };
             RegisterImporter(custom_importers_table,
@@ -1532,7 +1532,7 @@ namespace Agora.Rtm.LitJson
 
             importer = delegate (object input)
             {
-                IntPtr ret = (IntPtr)(long)(input);
+                IntPtr ret = AgoraUtil.UInt64ToIntPtr(unchecked((ulong)(long)input));
                 return ret;
             };
             RegisterImporter(custom_importers_table,
@@ -1540,7 +1540,7 @@ namespace Agora.Rtm.LitJson
 
             importer = delegate (object input)
             {
-                IntPtr ret = (IntPtr)(ulong)(input);
+                IntPtr ret = AgoraUtil.UInt64ToIntPtr((ulong)input);
                 return ret;
             };
             RegisterImporter(custom_importers_table,
@@ -1630,7 +1630,7 @@ namespace Agora.Rtm.LitJson
 
             if (obj is IntPtr)
             {
-                writer.Write((UInt64)(IntPtr)obj);
+                writer.Write(AgoraUtil.IntPtrToUInt64((IntPtr)obj));
                 return;
             }
 

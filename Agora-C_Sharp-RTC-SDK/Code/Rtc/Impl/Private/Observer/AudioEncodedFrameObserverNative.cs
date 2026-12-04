@@ -39,7 +39,7 @@ namespace Agora.Rtc
                 var data = eventParam.data;
 
                 EncodedAudioFrameInfo audioEncodedFrameInfo = AgoraJson.JsonToStruct<EncodedAudioFrameInfo>(data, "audioEncodedFrameInfo");
-                IntPtr frameBuffer = (IntPtr)(UInt64)AgoraJson.GetData<UInt64>(data, "frameBuffer");
+                IntPtr frameBuffer = AgoraUtil.UInt64ToIntPtr((UInt64)AgoraJson.GetData<UInt64>(data, "frameBuffer"));
                 int frameLength = (int)AgoraJson.GetData<int>(data, "length");
                 switch (@event)
                 {

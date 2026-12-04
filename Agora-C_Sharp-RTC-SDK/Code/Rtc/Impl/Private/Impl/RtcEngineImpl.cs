@@ -804,10 +804,7 @@ namespace Agora.Rtc
                                                           ref _apiParam);
 
             var handle = nRet == 0 ? (UInt64)AgoraJson.GetData<UInt64>(_apiParam.Result, "result") : 0;
-            // IntPtr(long) rejects valid x86 pointers whose highest bit is set.
-            nativeHandler = IntPtr.Size == 4
-                ? new IntPtr(unchecked((int)checked((uint)handle)))
-                : new IntPtr(unchecked((long)handle));
+            nativeHandler = AgoraUtil.UInt64ToIntPtr(handle);
 
             return nRet;
         }
@@ -875,16 +872,22 @@ namespace Agora.Rtc
 
             if (ret == 0)
             {
-                ScreenCaptureSourceInfoInternal[] infoInternal = AgoraJson.JsonToStructArray<ScreenCaptureSourceInfoInternal>(_apiParam.Result, "result");
-                var info = new ScreenCaptureSourceInfo[infoInternal.Length];
-                for (int i = 0; i < infoInternal.Length; i++)
+                IntPtr sources = AgoraUtil.UInt64ToIntPtr((UInt64)AgoraJson.GetData<UInt64>(_apiParam.Result, "sources"));
+                try
                 {
-                    var screenCaptureSourceInfo = infoInternal[i].GenerateScreenCaptureSourceInfo();
-                    info[i] = screenCaptureSourceInfo;
+                    ScreenCaptureSourceInfoInternal[] infoInternal = AgoraJson.JsonToStructArray<ScreenCaptureSourceInfoInternal>(_apiParam.Result, "result");
+                    var info = new ScreenCaptureSourceInfo[infoInternal.Length];
+                    for (int i = 0; i < infoInternal.Length; i++)
+                    {
+                        var screenCaptureSourceInfo = infoInternal[i].GenerateScreenCaptureSourceInfo();
+                        info[i] = screenCaptureSourceInfo;
+                    }
+                    return info;
                 }
-                IntPtr sources = (IntPtr)(UInt64)AgoraJson.GetData<UInt64>(_apiParam.Result, "sources");
-                ReleaseScreenCaptureSources(sources);
-                return info;
+                finally
+                {
+                    ReleaseScreenCaptureSources(sources);
+                }
             }
             else
             {
@@ -930,7 +933,7 @@ namespace Agora.Rtc
             _param.Add("canvas", canvas);
 
             var json = AgoraJson.ToJson(_param);
-            IntPtr[] arrayPtr = new IntPtr[] { (IntPtr)canvas.view };
+            IntPtr[] arrayPtr = new IntPtr[] { AgoraUtil.UInt64ToIntPtr(canvas.view) };
             GCHandle arrayPtrHandle = GCHandle.Alloc(arrayPtr, GCHandleType.Pinned);
             var nRet = AgoraRtcNative.CallIrisApiWithArgs(_irisApiEngine, AgoraApiType.IRTCENGINE_SETUPREMOTEVIDEO_acc9c38,
                 json, (UInt32)json.Length,
@@ -948,7 +951,7 @@ namespace Agora.Rtc
             _param.Add("canvas", canvas);
 
             var json = AgoraJson.ToJson(_param);
-            IntPtr[] arrayPtr = new IntPtr[] { (IntPtr)canvas.view };
+            IntPtr[] arrayPtr = new IntPtr[] { AgoraUtil.UInt64ToIntPtr(canvas.view) };
             GCHandle arrayPtrHandle = GCHandle.Alloc(arrayPtr, GCHandleType.Pinned);
             var nRet = AgoraRtcNative.CallIrisApiWithArgs(_irisApiEngine, AgoraApiType.IRTCENGINE_SETUPLOCALVIDEO_acc9c38,
                 json, (UInt32)json.Length,
@@ -1010,7 +1013,7 @@ namespace Agora.Rtc
             _param.Add("connection", connection);
 
             var json = AgoraJson.ToJson(_param);
-            IntPtr[] arrayPtr = new IntPtr[] { (IntPtr)canvas.view };
+            IntPtr[] arrayPtr = new IntPtr[] { AgoraUtil.UInt64ToIntPtr(canvas.view) };
             GCHandle arrayPtrHandle = GCHandle.Alloc(arrayPtr, GCHandleType.Pinned);
             var nRet = AgoraRtcNative.CallIrisApiWithArgs(_irisApiEngine, AgoraApiType.IRTCENGINEEX_SETUPREMOTEVIDEOEX_522a409,
                 json, (UInt32)json.Length,

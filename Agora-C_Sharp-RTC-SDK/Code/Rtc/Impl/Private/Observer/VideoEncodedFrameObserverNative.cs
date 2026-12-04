@@ -49,7 +49,7 @@ namespace Agora.Rtc
                         {
                             var jsonData = RtcCallbackBoundary.Parse(data);
                             uint uid = (uint)AgoraJson.GetData<uint>(jsonData, "uid");
-                            IntPtr imageBuffer = (IntPtr)(UInt64)AgoraJson.GetData<UInt64>(jsonData, "imageBuffer");
+                            IntPtr imageBuffer = AgoraUtil.UInt64ToIntPtr((UInt64)AgoraJson.GetData<UInt64>(jsonData, "imageBuffer"));
                             UInt64 imageBufferLength = (UInt64)AgoraJson.GetData<UInt64>(jsonData, "length");
                             EncodedVideoFrameInfo videoEncodedFrameInfo = AgoraJson.JsonToStruct<EncodedVideoFrameInfo>(jsonData, "videoEncodedFrameInfo");
                             bool result = videoEncodedFrameObserver.OnEncodedVideoFrameReceived(uid, imageBuffer, imageBufferLength, videoEncodedFrameInfo);

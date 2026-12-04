@@ -72,7 +72,7 @@ namespace Agora.Rtc
                     case AgoraApiType.IRTCENGINEEVENTHANDLER_ONSTREAMMESSAGE_99898cb:
                         {
                             var byteLength = (uint)AgoraJson.GetData<uint>(jsonData, "length");
-                            var bufferPtr = (IntPtr)(UInt64)AgoraJson.GetData<UInt64>(jsonData, "data");
+                            var bufferPtr = AgoraUtil.UInt64ToIntPtr((UInt64)AgoraJson.GetData<UInt64>(jsonData, "data"));
                             var byteData = new byte[byteLength];
                             if (byteLength != 0)
                             {
@@ -101,7 +101,7 @@ namespace Agora.Rtc
                     case AgoraApiType.IRTCENGINEEVENTHANDLER_ONAUDIOMETADATARECEIVED_0d4eb96:
                         {
                             var metadataLength = (uint)AgoraJson.GetData<uint>(jsonData, "length");
-                            var metadataPtr = (IntPtr)(UInt64)AgoraJson.GetData<UInt64>(jsonData, "metadata");
+                            var metadataPtr = AgoraUtil.UInt64ToIntPtr((UInt64)AgoraJson.GetData<UInt64>(jsonData, "metadata"));
                             var metadata = new byte[metadataLength];
                             if (metadataLength != 0)
                             {
