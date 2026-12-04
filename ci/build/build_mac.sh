@@ -716,6 +716,10 @@ if [ "$VISIONOS_URL" != "" -a "$SPLIT_VISIONOS" == "true" ]; then
 fi
 
 $UNITY_DIR/Unity -quit -batchmode -nographics -openProjects "./project" -exportPackage "Assets" "$PLUGIN_NAME.unitypackage" || exit 1
+demo_info=$(python3 "$ROOT/ci/build/unity_demo_result.py" \
+    --package "./project/$PLUGIN_NAME.unitypackage" --plugin "$PLUGIN_NAME" \
+    --rtc "$RTC" --rtm "$RTM" --example-repo "$ROOT/../agora-unity-quickstart" \
+    --example-ref "${agora_unity_quickstart_branch:-}")
 ZIP_FILE="Unknow"
 if [ "$RTC" == "true" ]; then
     ZIP_FILE="$BRAND"_Unity_RTC_SDK_${TYPE}_${build_date}_${BUILD_NUMBER}_${SDK_VERSION}${FINAL_SUFFIX}.zip
@@ -730,6 +734,8 @@ download_file=$(upload_unity_package "./$ZIP_FILE")
 notify_content="Unity SDK Download URL:
 ${download_file}
 
+${demo_info}
+
 Native SDK Download URLs:
 ${NATIVE_MAC_URL}
 ${NATIVE_WIN_URL}
@@ -743,7 +749,6 @@ ${IRIS_ANDROID_URL}
 ${IRIS_IOS_URL}"
 
 echo "[Pipeline Center]JOB_RESULT_TEXT START
-Unity SDK Download URL:
 ${notify_content}
 [Pipeline Center]JOB_RESULT_TEXT END"
 set -x
