@@ -38,6 +38,9 @@ jobs:
             & (Join-Path $output 'BusinessDemoChecks.exe')
             if ($LASTEXITCODE -ne 0) { throw "Callback tests failed: $arch" }
           }
+      - name: Verify native handle pointer bits on Windows x86 and x64
+        shell: pwsh
+        run: ./ci/build/csharp/test_native_handle.ps1
   dispatch-contract:
     runs-on: ubuntu-latest
     steps:

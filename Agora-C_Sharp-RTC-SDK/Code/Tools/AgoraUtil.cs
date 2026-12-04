@@ -266,6 +266,20 @@ namespace Agora.Rtm
 
     internal class AgoraUtil
     {
+        internal static IntPtr UInt64ToIntPtr(UInt64 value)
+        {
+            if (IntPtr.Size == 8) return new IntPtr(unchecked((long)value));
+            uint bits = unchecked((uint)value);
+            // Accept zero-extended addresses and legacy sign-extended x86 IntPtr values.
+            if (value != bits && value != unchecked((UInt64)(Int64)(Int32)bits))
+                throw new OverflowException("Pointer value exceeds the current process width.");
+            return new IntPtr(unchecked((int)bits));
+        }
+
+        internal static UInt64 IntPtrToUInt64(IntPtr value)
+        {
+            return IntPtr.Size == 4 ? unchecked((uint)value.ToInt32()) : unchecked((UInt64)value.ToInt64());
+        }
 
         internal static string ConvertByteToString(ref byte[] array)
         {

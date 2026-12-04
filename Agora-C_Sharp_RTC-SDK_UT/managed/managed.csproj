@@ -4,6 +4,7 @@
     <TargetFramework>net8.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../Agora-C_Sharp-RTC-SDK/Code/agorartc.csproj" />
+    <ProjectReference Include="../../Agora-C_Sharp-RTC-SDK/Code/agorartc.csproj" Condition="'$(StandaloneCSharp)' != 'true'" />
+    <ProjectReference Include="../../ci/build/csharp/agorartc.csproj" Condition="'$(StandaloneCSharp)' == 'true'" />
   </ItemGroup>
 </Project>
