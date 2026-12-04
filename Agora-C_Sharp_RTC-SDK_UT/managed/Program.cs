@@ -31,6 +31,8 @@ class Program
 
     static void Main()
     {
+        var expectedPointerSize = Environment.GetEnvironmentVariable("AGORA_TEST_POINTER_SIZE");
+        Check(expectedPointerSize == null || IntPtr.Size == int.Parse(expectedPointerSize), "test process pointer size");
         CameraConfigurationChecks.Run();
         var shimPath = Environment.GetEnvironmentVariable("AGORA_TEST_SHIM_PATH");
         Check(!string.IsNullOrEmpty(shimPath), "set AGORA_TEST_SHIM_PATH to the test-only Iris transport");
@@ -99,6 +101,7 @@ class Program
         var api = Activator.CreateInstance(apiField.FieldType);
         apiField.FieldType.GetMethod("AllocResult", fields).Invoke(api, null);
         apiField.SetValue(impl, api);
+        CheckNativeHandles(impl, shim);
         var sources = impl.GetLoopbackRecordingSources(new LoopbackRecordingSourceOptions());
         Check(sources.Length == 1 && sources[0].appName == "中文播放器" && sources[0].windowTitle == "测试", "native UTF-8 loopback source result");
         Check(sources[0].processCount == 2 && sources[0].processIds[1] == uint.MaxValue, "native unsigned process IDs");
@@ -132,5 +135,36 @@ class Program
         var handles = Marshal.GetDelegateForFunctionPointer<IntGetter>(NativeLibrary.GetExport(shim, "TestLiveHandles"));
         Check(handles() == 0, "all callback handles released");
         Console.WriteLine("RTC generation regressions passed: arrays, defaults, callback dispatch, clearing and registration guards.");
+    }
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate void SetNativeHandle([MarshalAs(UnmanagedType.LPStr)] string value, int status);
+
+    private static void CheckNativeHandles(RtcEngineImpl engine, IntPtr shim)
+    {
+        var setResult = Marshal.GetDelegateForFunctionPointer<SetNativeHandle>(NativeLibrary.GetExport(shim, "TestSetNativeHandle"));
+        var values = new List<ulong> { 0, 1, 0x7fffffff, 0x80000000, 2401221512, 0xffffffff };
+        if (IntPtr.Size == 8) values.AddRange(new ulong[] { 0x100000000, 0x123456789abcdef0, 0x8000000000000000, ulong.MaxValue });
+        foreach (var value in values)
+        {
+            setResult(value.ToString(System.Globalization.CultureInfo.InvariantCulture), 0);
+            var handle = new IntPtr(123);
+            Check(engine.GetNativeHandler(ref handle) == 0, "native handle status " + value);
+            ulong bits = IntPtr.Size == 4 ? unchecked((uint)handle.ToInt32()) : unchecked((ulong)handle.ToInt64());
+            Check(bits == value, "native handle bits " + value);
+        }
+        if (IntPtr.Size == 4)
+        {
+            setResult("4294967296", 0);
+            var handle = new IntPtr(123);
+            bool rejected = false;
+            try { engine.GetNativeHandler(ref handle); } catch (OverflowException) { rejected = true; }
+            Check(rejected && handle == new IntPtr(123), "out-of-width native handle was truncated");
+        }
+        setResult("invalid-json", -7);
+        var failed = new IntPtr(123);
+        Check(engine.GetNativeHandler(ref failed) == -7 && failed == IntPtr.Zero, "failed transport parsed result or retained handle");
+        setResult("1", 0);
+        Check(engine.GetNativeHandler(ref failed) == 0 && failed == new IntPtr(1), "native handle recovery after transport error");
+        Console.WriteLine("PASS: native handle status and pointer bits (" + (IntPtr.Size * 8) + "-bit process)");
     }
 }

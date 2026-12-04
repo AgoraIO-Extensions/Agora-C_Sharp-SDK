@@ -803,7 +803,11 @@ namespace Agora.Rtc
                                                           IntPtr.Zero, 0,
                                                           ref _apiParam);
 
-            nativeHandler = nRet == 0 ? (IntPtr)(UInt64)AgoraJson.GetData<UInt64>(_apiParam.Result, "result") : IntPtr.Zero;
+            var handle = nRet == 0 ? (UInt64)AgoraJson.GetData<UInt64>(_apiParam.Result, "result") : 0;
+            // IntPtr(long) rejects valid x86 pointers whose highest bit is set.
+            nativeHandler = IntPtr.Size == 4
+                ? new IntPtr(unchecked((int)checked((uint)handle)))
+                : new IntPtr(unchecked((long)handle));
 
             return nRet;
         }
