@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'ci/build/build_mac.sh'
+      - 'ci/build/rtm-build.sh'
       - 'ci/build/unity_demo_result.py'
       - 'ci/build/test_unity_demo_result.py'
       - '.github/workflows/check-unity-demo-result.yml'
@@ -18,4 +19,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash -n ci/build/build_mac.sh
+      - run: bash -n ci/build/rtm-build.sh
       - run: python3 -B -m unittest discover -s ci/build -p test_unity_demo_result.py -v
