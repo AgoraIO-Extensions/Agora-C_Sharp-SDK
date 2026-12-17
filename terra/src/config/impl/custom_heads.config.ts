@@ -153,6 +153,8 @@ export const customHeads: CustomHead[] = [
             "setupRemoteVideo",
             "setupLocalVideo",
             "sendStreamMessage",
+            "sendRdtMessage",
+            "sendMediaControlMessage",
             "sendAudioMetadata",
             "createVideoEffectObject",
             "destroyVideoEffectObject"
@@ -164,6 +166,8 @@ export const customHeads: CustomHead[] = [
             "setupRemoteVideoEx",
             "setupLocalVideoEx",
             "sendStreamMessageEx",
+            "sendRdtMessageEx",
+            "sendMediaControlMessageEx",
             "sendAudioMetadataEx",
         ]
     },
@@ -303,6 +307,8 @@ export const customHeads: CustomHead[] = [
         hide_methods: [
             "eventHandlerType",
             "onStreamMessage",
+            "onRdtMessage",
+            "onMediaControlMessage",
             "onAudioMetadataReceived",
             "onLocalVideoStats",
             "onJoinChannelSuccess",
