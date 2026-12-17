@@ -4845,12 +4845,12 @@ namespace Agora.Rtc
         ///
         /// @ignore
         ///
-        public abstract int SendRdtMessage(uint uid, RdtStreamType type, string data, ulong length);
+        public abstract int SendRdtMessage(uint uid, RdtStreamType type, byte[] data, ulong length);
 
         ///
         /// @ignore
         ///
-        public abstract int SendMediaControlMessage(uint uid, string data, ulong length);
+        public abstract int SendMediaControlMessage(uint uid, byte[] data, ulong length);
 
         ///
         /// <summary>
