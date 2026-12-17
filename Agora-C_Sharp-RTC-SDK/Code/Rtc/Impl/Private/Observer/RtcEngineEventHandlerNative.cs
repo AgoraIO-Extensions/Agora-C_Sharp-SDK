@@ -94,6 +94,63 @@ namespace Agora.Rtc
                             break;
                         }
 
+                    // RDT / media control data is binary: iris passes its address in
+                    // "data" (CSD-81104). Copy it before the callback returns.
+                    case AgoraApiType.IRTCENGINEEVENTHANDLER_ONRDTMESSAGE_1f6f532:
+                        {
+                            var rdtLength = (ulong)AgoraJson.GetData<ulong>(jsonData, "length");
+                            var rdtPtr = (IntPtr)(UInt64)AgoraJson.GetData<UInt64>(jsonData, "data");
+                            var rdtData = new byte[rdtLength];
+                            if (rdtLength != 0)
+                            {
+                                Marshal.Copy(rdtPtr, rdtData, 0, (int)rdtLength);
+                            }
+
+#if UNITY_EDITOR_WIN || UNITY_EDITOR_OSX || UNITY_STANDALONE_WIN || UNITY_STANDALONE_OSX || UNITY_IOS || UNITY_ANDROID || UNITY_VISIONOS
+                            CallbackObject._CallbackQueue.EnQueue(() =>
+                            {
+#endif
+                            if (rtcEngineEventHandler == null)
+                                return;
+                            ((IRtcEngineEventHandler)rtcEngineEventHandler).OnRdtMessage(
+                                AgoraJson.JsonToStruct<RtcConnection>(jsonData, "connection"),
+                                (uint)AgoraJson.GetData<uint>(jsonData, "userId"),
+                                (RdtStreamType)AgoraJson.GetData<int>(jsonData, "type"),
+                                rdtData,
+                                rdtLength);
+#if UNITY_EDITOR_WIN || UNITY_EDITOR_OSX || UNITY_STANDALONE_WIN || UNITY_STANDALONE_OSX || UNITY_IOS || UNITY_ANDROID || UNITY_VISIONOS
+                            });
+#endif
+                            break;
+                        }
+
+                    case AgoraApiType.IRTCENGINEEVENTHANDLER_ONMEDIACONTROLMESSAGE_0d4eb96:
+                        {
+                            var mcLength = (ulong)AgoraJson.GetData<ulong>(jsonData, "length");
+                            var mcPtr = (IntPtr)(UInt64)AgoraJson.GetData<UInt64>(jsonData, "data");
+                            var mcData = new byte[mcLength];
+                            if (mcLength != 0)
+                            {
+                                Marshal.Copy(mcPtr, mcData, 0, (int)mcLength);
+                            }
+
+#if UNITY_EDITOR_WIN || UNITY_EDITOR_OSX || UNITY_STANDALONE_WIN || UNITY_STANDALONE_OSX || UNITY_IOS || UNITY_ANDROID || UNITY_VISIONOS
+                            CallbackObject._CallbackQueue.EnQueue(() =>
+                            {
+#endif
+                            if (rtcEngineEventHandler == null)
+                                return;
+                            ((IRtcEngineEventHandler)rtcEngineEventHandler).OnMediaControlMessage(
+                                AgoraJson.JsonToStruct<RtcConnection>(jsonData, "connection"),
+                                (uint)AgoraJson.GetData<uint>(jsonData, "userId"),
+                                mcData,
+                                mcLength);
+#if UNITY_EDITOR_WIN || UNITY_EDITOR_OSX || UNITY_STANDALONE_WIN || UNITY_STANDALONE_OSX || UNITY_IOS || UNITY_ANDROID || UNITY_VISIONOS
+                            });
+#endif
+                            break;
+                        }
+
                     case AgoraApiType.IRTCENGINEEVENTHANDLER_ONAUDIOMETADATARECEIVED_0d4eb96:
                         {
                             var metadataLength = (uint)AgoraJson.GetData<uint>(jsonData, "length");

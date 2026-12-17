@@ -660,12 +660,12 @@ namespace Agora.Rtc
         ///
         /// @ignore
         ///
-        public abstract int SendRdtMessageEx(uint uid, RdtStreamType type, string data, ulong length, RtcConnection connection);
+        public abstract int SendRdtMessageEx(uint uid, RdtStreamType type, byte[] data, ulong length, RtcConnection connection);
 
         ///
         /// @ignore
         ///
-        public abstract int SendMediaControlMessageEx(uint uid, string data, ulong length, RtcConnection connection);
+        public abstract int SendMediaControlMessageEx(uint uid, byte[] data, ulong length, RtcConnection connection);
 
         ///
         /// <summary>
