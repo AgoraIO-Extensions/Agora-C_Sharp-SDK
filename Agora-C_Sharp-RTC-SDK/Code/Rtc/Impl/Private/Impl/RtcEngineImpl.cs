@@ -976,6 +976,66 @@ namespace Agora.Rtc
             return result;
         }
 
+        // RDT / media control data is binary: pass it in buffers[0] instead of
+        // the JSON, the same way as SendStreamMessage (CSD-81104).
+        private int CallIrisApiWithData(string apiType, byte[] data)
+        {
+            if (data == null)
+            {
+                data = new byte[0];
+            }
+            var json = AgoraJson.ToJson(_param);
+            GCHandle dataHandle = GCHandle.Alloc(data, GCHandleType.Pinned);
+            IntPtr bufferPtr = dataHandle.AddrOfPinnedObject();
+            IntPtr[] arrayPtr = new IntPtr[] { bufferPtr };
+            GCHandle arrayPtrHandle = GCHandle.Alloc(arrayPtr, GCHandleType.Pinned);
+            var nRet = AgoraRtcNative.CallIrisApiWithArgs(_irisApiEngine, apiType,
+                json, (UInt32)json.Length,
+                Marshal.UnsafeAddrOfPinnedArrayElement(arrayPtr, 0), 1,
+                ref _apiParam);
+            var result = nRet != 0 ? nRet : (int)AgoraJson.GetData<int>(_apiParam.Result, "result");
+
+            dataHandle.Free();
+            arrayPtrHandle.Free();
+            return result;
+        }
+
+        public int SendRdtMessage(uint uid, RdtStreamType type, byte[] data, ulong length)
+        {
+            _param.Clear();
+            _param.Add("uid", uid);
+            _param.Add("type", type);
+            _param.Add("length", length);
+            return CallIrisApiWithData(AgoraApiType.IRTCENGINE_SENDRDTMESSAGE_ea5e5d7, data);
+        }
+
+        public int SendMediaControlMessage(uint uid, byte[] data, ulong length)
+        {
+            _param.Clear();
+            _param.Add("uid", uid);
+            _param.Add("length", length);
+            return CallIrisApiWithData(AgoraApiType.IRTCENGINE_SENDMEDIACONTROLMESSAGE_77edd82, data);
+        }
+
+        public int SendRdtMessageEx(uint uid, RdtStreamType type, byte[] data, ulong length, RtcConnection connection)
+        {
+            _param.Clear();
+            _param.Add("uid", uid);
+            _param.Add("type", type);
+            _param.Add("length", length);
+            _param.Add("connection", connection);
+            return CallIrisApiWithData(AgoraApiType.IRTCENGINEEX_SENDRDTMESSAGEEX_3a2998e, data);
+        }
+
+        public int SendMediaControlMessageEx(uint uid, byte[] data, ulong length, RtcConnection connection)
+        {
+            _param.Clear();
+            _param.Add("uid", uid);
+            _param.Add("length", length);
+            _param.Add("connection", connection);
+            return CallIrisApiWithData(AgoraApiType.IRTCENGINEEX_SENDMEDIACONTROLMESSAGEEX_907822a, data);
+        }
+
         public int SendAudioMetadata(byte[] metadata, ulong length)
         {
             _param.Clear();
