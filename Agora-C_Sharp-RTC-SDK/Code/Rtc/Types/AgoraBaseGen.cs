@@ -4617,6 +4617,16 @@ namespace Agora.Rtc
         ///
         LOCAL_VIDEO_EVENT_TYPE_SCREEN_CAPTURE_SYSTEM_INTERNAL_ERROR = 4,
 
+        ///
+        /// @ignore
+        ///
+        LOCAL_VIDEO_EVENT_TYPE_CAMERA_FOCAL_LENGTH_APPLIED = 5,
+
+        ///
+        /// @ignore
+        ///
+        LOCAL_VIDEO_EVENT_TYPE_CAMERA_FOCAL_LENGTH_FALLBACK_TO_DEFAULT = 6,
+
     }
 
     ///
