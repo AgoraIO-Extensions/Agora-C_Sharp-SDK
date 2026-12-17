@@ -2608,7 +2608,7 @@ namespace Agora.Rtc.Ut
 
             var type = ParamsHelper.CreateParam<RdtStreamType>();
 
-            var data = ParamsHelper.CreateParam<string>();
+            var data = ParamsHelper.CreateParam<byte[]>();
 
             var length = ParamsHelper.CreateParam<ulong>();
 
@@ -2622,7 +2622,7 @@ namespace Agora.Rtc.Ut
         {
             var uid = ParamsHelper.CreateParam<uint>();
 
-            var data = ParamsHelper.CreateParam<string>();
+            var data = ParamsHelper.CreateParam<byte[]>();
 
             var length = ParamsHelper.CreateParam<ulong>();
 
