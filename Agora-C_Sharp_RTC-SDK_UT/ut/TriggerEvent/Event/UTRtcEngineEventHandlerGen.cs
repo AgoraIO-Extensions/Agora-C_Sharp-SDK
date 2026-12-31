@@ -2003,10 +2003,10 @@ namespace Agora.Rtc.Ut
         public RtcConnection OnRdtMessage_1f6f532_connection;
         public uint OnRdtMessage_1f6f532_userId;
         public RdtStreamType OnRdtMessage_1f6f532_type;
-        public string OnRdtMessage_1f6f532_data;
+        public byte[] OnRdtMessage_1f6f532_data;
         public ulong OnRdtMessage_1f6f532_length;
 
-        public override void OnRdtMessage(RtcConnection connection, uint userId, RdtStreamType type, string data, ulong length)
+        public override void OnRdtMessage(RtcConnection connection, uint userId, RdtStreamType type, byte[] data, ulong length)
         {
             OnRdtMessage_1f6f532_be_trigger = true;
             OnRdtMessage_1f6f532_connection = connection;
@@ -2016,7 +2016,7 @@ namespace Agora.Rtc.Ut
             OnRdtMessage_1f6f532_length = length;
         }
 
-        public bool OnRdtMessagePassed(RtcConnection connection, uint userId, RdtStreamType type, string data, ulong length)
+        public bool OnRdtMessagePassed(RtcConnection connection, uint userId, RdtStreamType type, byte[] data, ulong length)
         {
             if (OnRdtMessage_1f6f532_be_trigger == false)
                 return false;
@@ -2027,7 +2027,7 @@ namespace Agora.Rtc.Ut
                 return false;
             if (ParamsHelper.Compare<RdtStreamType>(OnRdtMessage_1f6f532_type, type) == false)
                 return false;
-            if (ParamsHelper.Compare<string>(OnRdtMessage_1f6f532_data, data) == false)
+            if (ParamsHelper.Compare<byte[]>(OnRdtMessage_1f6f532_data, data) == false)
                 return false;
             if (ParamsHelper.Compare<ulong>(OnRdtMessage_1f6f532_length, length) == false)
                 return false;
@@ -2070,10 +2070,10 @@ namespace Agora.Rtc.Ut
         public bool OnMediaControlMessage_0d4eb96_be_trigger = false;
         public RtcConnection OnMediaControlMessage_0d4eb96_connection;
         public uint OnMediaControlMessage_0d4eb96_userId;
-        public string OnMediaControlMessage_0d4eb96_data;
+        public byte[] OnMediaControlMessage_0d4eb96_data;
         public ulong OnMediaControlMessage_0d4eb96_length;
 
-        public override void OnMediaControlMessage(RtcConnection connection, uint userId, string data, ulong length)
+        public override void OnMediaControlMessage(RtcConnection connection, uint userId, byte[] data, ulong length)
         {
             OnMediaControlMessage_0d4eb96_be_trigger = true;
             OnMediaControlMessage_0d4eb96_connection = connection;
@@ -2082,7 +2082,7 @@ namespace Agora.Rtc.Ut
             OnMediaControlMessage_0d4eb96_length = length;
         }
 
-        public bool OnMediaControlMessagePassed(RtcConnection connection, uint userId, string data, ulong length)
+        public bool OnMediaControlMessagePassed(RtcConnection connection, uint userId, byte[] data, ulong length)
         {
             if (OnMediaControlMessage_0d4eb96_be_trigger == false)
                 return false;
@@ -2091,7 +2091,7 @@ namespace Agora.Rtc.Ut
                 return false;
             if (ParamsHelper.Compare<uint>(OnMediaControlMessage_0d4eb96_userId, userId) == false)
                 return false;
-            if (ParamsHelper.Compare<string>(OnMediaControlMessage_0d4eb96_data, data) == false)
+            if (ParamsHelper.Compare<byte[]>(OnMediaControlMessage_0d4eb96_data, data) == false)
                 return false;
             if (ParamsHelper.Compare<ulong>(OnMediaControlMessage_0d4eb96_length, length) == false)
                 return false;

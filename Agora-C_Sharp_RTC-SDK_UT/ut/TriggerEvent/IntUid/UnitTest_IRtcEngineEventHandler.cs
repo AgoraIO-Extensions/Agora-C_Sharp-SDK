@@ -101,5 +101,71 @@ namespace Agora.Rtc.Ut.Event
             Assert.AreEqual(0, ret);
             Assert.AreEqual(true, callback.OnStreamMessagePassed(connection, remoteUid, streamId, data, length, sentTs));
         }
+
+        // CSD-81104: data is binary (0x00 and invalid UTF-8 included) and comes as a pointer.
+        private static readonly byte[] BinaryPayload = new byte[] { 0xA5, 0x00, 0x80, 0xFF, 0xC3, 0x28, 0x00, 0x7F };
+
+        [Test]
+        public void Test_IRtcEngineEventHandler_OnRdtMessage()
+        {
+            ApiParam.@event = AgoraApiType.IRTCENGINEEVENTHANDLER_ONRDTMESSAGE_1f6f532;
+
+            jsonObj.Clear();
+
+            RtcConnection connection = ParamsHelper.CreateParam<RtcConnection>();
+            jsonObj.Add("connection", connection);
+
+            uint userId = ParamsHelper.CreateParam<uint>();
+            jsonObj.Add("userId", userId);
+
+            RdtStreamType type = RdtStreamType.RDT_STREAM_DATA;
+            jsonObj.Add("type", (int)type);
+
+            byte[] data = BinaryPayload;
+            GCHandle handle = GCHandle.Alloc(data, GCHandleType.Pinned);
+            jsonObj.Add("data", (ulong)handle.AddrOfPinnedObject());
+
+            ulong length = (ulong)data.Length;
+            jsonObj.Add("length", length);
+
+            var jsonString = LitJson.JsonMapper.ToJson(jsonObj);
+            ApiParam.data = jsonString;
+            ApiParam.data_size = (uint)jsonString.Length;
+
+            int ret = DLLHelper.TriggerEventWithFakeRtcEngine(FakeRtcEnginePtr, ref ApiParam);
+            handle.Free();
+            Assert.AreEqual(0, ret);
+            Assert.AreEqual(true, callback.OnRdtMessagePassed(connection, userId, type, data, length));
+        }
+
+        [Test]
+        public void Test_IRtcEngineEventHandler_OnMediaControlMessage()
+        {
+            ApiParam.@event = AgoraApiType.IRTCENGINEEVENTHANDLER_ONMEDIACONTROLMESSAGE_0d4eb96;
+
+            jsonObj.Clear();
+
+            RtcConnection connection = ParamsHelper.CreateParam<RtcConnection>();
+            jsonObj.Add("connection", connection);
+
+            uint userId = ParamsHelper.CreateParam<uint>();
+            jsonObj.Add("userId", userId);
+
+            byte[] data = BinaryPayload;
+            GCHandle handle = GCHandle.Alloc(data, GCHandleType.Pinned);
+            jsonObj.Add("data", (ulong)handle.AddrOfPinnedObject());
+
+            ulong length = (ulong)data.Length;
+            jsonObj.Add("length", length);
+
+            var jsonString = LitJson.JsonMapper.ToJson(jsonObj);
+            ApiParam.data = jsonString;
+            ApiParam.data_size = (uint)jsonString.Length;
+
+            int ret = DLLHelper.TriggerEventWithFakeRtcEngine(FakeRtcEnginePtr, ref ApiParam);
+            handle.Free();
+            Assert.AreEqual(0, ret);
+            Assert.AreEqual(true, callback.OnMediaControlMessagePassed(connection, userId, data, length));
+        }
     }
 }

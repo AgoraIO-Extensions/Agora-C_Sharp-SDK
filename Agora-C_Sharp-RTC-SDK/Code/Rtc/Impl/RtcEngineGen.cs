@@ -2198,7 +2198,7 @@ namespace Agora.Rtc
             return _impl.SendStreamMessage(streamId, data, length);
         }
 
-        public override int SendRdtMessage(uint uid, RdtStreamType type, string data, ulong length)
+        public override int SendRdtMessage(uint uid, RdtStreamType type, byte[] data, ulong length)
         {
             if (_impl == null)
             {
@@ -2207,7 +2207,7 @@ namespace Agora.Rtc
             return _impl.SendRdtMessage(uid, type, data, length);
         }
 
-        public override int SendMediaControlMessage(uint uid, string data, ulong length)
+        public override int SendMediaControlMessage(uint uid, byte[] data, ulong length)
         {
             if (_impl == null)
             {
@@ -2954,7 +2954,7 @@ namespace Agora.Rtc
             return _impl.SendStreamMessageEx(streamId, data, length, connection);
         }
 
-        public override int SendRdtMessageEx(uint uid, RdtStreamType type, string data, ulong length, RtcConnection connection)
+        public override int SendRdtMessageEx(uint uid, RdtStreamType type, byte[] data, ulong length, RtcConnection connection)
         {
             if (_impl == null)
             {
@@ -2963,7 +2963,7 @@ namespace Agora.Rtc
             return _impl.SendRdtMessageEx(uid, type, data, length, connection);
         }
 
-        public override int SendMediaControlMessageEx(uint uid, string data, ulong length, RtcConnection connection)
+        public override int SendMediaControlMessageEx(uint uid, byte[] data, ulong length, RtcConnection connection)
         {
             if (_impl == null)
             {
