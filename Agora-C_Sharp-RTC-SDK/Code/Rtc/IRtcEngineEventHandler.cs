@@ -1159,7 +1159,7 @@ namespace Agora.Rtc
         ///
         /// @ignore
         ///
-        public virtual void OnRdtMessage(RtcConnection connection, uint userId, RdtStreamType type, string data, ulong length)
+        public virtual void OnRdtMessage(RtcConnection connection, uint userId, RdtStreamType type, byte[] data, ulong length)
         {
         }
 
@@ -1173,7 +1173,7 @@ namespace Agora.Rtc
         ///
         /// @ignore
         ///
-        public virtual void OnMediaControlMessage(RtcConnection connection, uint userId, string data, ulong length)
+        public virtual void OnMediaControlMessage(RtcConnection connection, uint userId, byte[] data, ulong length)
         {
         }
 

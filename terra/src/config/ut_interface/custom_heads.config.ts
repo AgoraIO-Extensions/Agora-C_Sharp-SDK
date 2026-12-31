@@ -266,7 +266,9 @@ export const customHeads: CustomHead[] = [
         hide_methods: [
             "eventHandlerType",
             "onAudioMetadataReceived",
-            "onStreamMessage"
+            "onStreamMessage",
+            "onRdtMessage",
+            "onMediaControlMessage"
         ],
         merge_nodes: [{
             name: "IDirectCdnStreamingEventHandler",
