@@ -570,9 +570,9 @@ namespace Agora.Rtc
             EventOnStreamMessageError.Invoke(connection, remoteUid, streamId, code, missed, cached);
         }
 
-        public event Action<RtcConnection, uint, RdtStreamType, string, ulong> EventOnRdtMessage;
+        public event Action<RtcConnection, uint, RdtStreamType, byte[], ulong> EventOnRdtMessage;
 
-        public override void OnRdtMessage(RtcConnection connection, uint userId, RdtStreamType type, string data, ulong length)
+        public override void OnRdtMessage(RtcConnection connection, uint userId, RdtStreamType type, byte[] data, ulong length)
         {
             if (EventOnRdtMessage == null) return;
             EventOnRdtMessage.Invoke(connection, userId, type, data, length);
@@ -586,9 +586,9 @@ namespace Agora.Rtc
             EventOnRdtStateChanged.Invoke(connection, userId, state);
         }
 
-        public event Action<RtcConnection, uint, string, ulong> EventOnMediaControlMessage;
+        public event Action<RtcConnection, uint, byte[], ulong> EventOnMediaControlMessage;
 
-        public override void OnMediaControlMessage(RtcConnection connection, uint userId, string data, ulong length)
+        public override void OnMediaControlMessage(RtcConnection connection, uint userId, byte[] data, ulong length)
         {
             if (EventOnMediaControlMessage == null) return;
             EventOnMediaControlMessage.Invoke(connection, userId, data, length);

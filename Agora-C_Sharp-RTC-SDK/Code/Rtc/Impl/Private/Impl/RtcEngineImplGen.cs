@@ -4121,45 +4121,6 @@ namespace Agora.Rtc
             return result;
         }
 
-        public int SendRdtMessage(uint uid, RdtStreamType type, string data, ulong length)
-        {
-            _param.Clear();
-            _param.Add("uid", uid);
-            _param.Add("type", type);
-            _param.Add("data", data);
-            _param.Add("length", length);
-
-            var json = AgoraJson.ToJson(_param);
-            var nRet = AgoraRtcNative.CallIrisApiWithArgs(_irisApiEngine, AgoraApiType.IRTCENGINE_SENDRDTMESSAGE_ea5e5d7,
-                json, (UInt32)json.Length,
-                IntPtr.Zero, 0,
-                ref _apiParam);
-
-            var result = nRet != 0 ? nRet : (int)AgoraJson.GetData<int>(_apiParam.Result, "result");
-
-
-            return result;
-        }
-
-        public int SendMediaControlMessage(uint uid, string data, ulong length)
-        {
-            _param.Clear();
-            _param.Add("uid", uid);
-            _param.Add("data", data);
-            _param.Add("length", length);
-
-            var json = AgoraJson.ToJson(_param);
-            var nRet = AgoraRtcNative.CallIrisApiWithArgs(_irisApiEngine, AgoraApiType.IRTCENGINE_SENDMEDIACONTROLMESSAGE_77edd82,
-                json, (UInt32)json.Length,
-                IntPtr.Zero, 0,
-                ref _apiParam);
-
-            var result = nRet != 0 ? nRet : (int)AgoraJson.GetData<int>(_apiParam.Result, "result");
-
-
-            return result;
-        }
-
         public int AddVideoWatermark(RtcImage watermark)
         {
             _param.Clear();
@@ -5532,47 +5493,6 @@ namespace Agora.Rtc
             {
                 streamId = (int)AgoraJson.GetData<int>(_apiParam.Result, "streamId");
             }
-
-            return result;
-        }
-
-        public int SendRdtMessageEx(uint uid, RdtStreamType type, string data, ulong length, RtcConnection connection)
-        {
-            _param.Clear();
-            _param.Add("uid", uid);
-            _param.Add("type", type);
-            _param.Add("data", data);
-            _param.Add("length", length);
-            _param.Add("connection", connection);
-
-            var json = AgoraJson.ToJson(_param);
-            var nRet = AgoraRtcNative.CallIrisApiWithArgs(_irisApiEngine, AgoraApiType.IRTCENGINEEX_SENDRDTMESSAGEEX_3a2998e,
-                json, (UInt32)json.Length,
-                IntPtr.Zero, 0,
-                ref _apiParam);
-
-            var result = nRet != 0 ? nRet : (int)AgoraJson.GetData<int>(_apiParam.Result, "result");
-
-
-            return result;
-        }
-
-        public int SendMediaControlMessageEx(uint uid, string data, ulong length, RtcConnection connection)
-        {
-            _param.Clear();
-            _param.Add("uid", uid);
-            _param.Add("data", data);
-            _param.Add("length", length);
-            _param.Add("connection", connection);
-
-            var json = AgoraJson.ToJson(_param);
-            var nRet = AgoraRtcNative.CallIrisApiWithArgs(_irisApiEngine, AgoraApiType.IRTCENGINEEX_SENDMEDIACONTROLMESSAGEEX_907822a,
-                json, (UInt32)json.Length,
-                IntPtr.Zero, 0,
-                ref _apiParam);
-
-            var result = nRet != 0 ? nRet : (int)AgoraJson.GetData<int>(_apiParam.Result, "result");
-
 
             return result;
         }
